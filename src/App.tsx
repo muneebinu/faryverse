@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import type {ReactNode} from 'react';
 import {AnimatePresence,motion,MotionConfig} from 'motion/react';
 import Arcade from './Games';
 import SwabiAtlas from './components/sections/SwabiAtlas';
@@ -8,7 +9,7 @@ import {timeline} from './data/timeline';
 const nav=[['story','Our story'],['places','The distance'],['arcade','A little game'],['letter','Your letter']] as const;
 const easing=[.16,1,.3,1] as const;
 
-function Reveal({children,delay=0}:{children:React.ReactNode;delay?:number}) {
+function Reveal({children,delay=0}:{children:ReactNode;delay?:number}) {
   return <motion.div initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.16}} transition={{duration:.55,delay,ease:easing}}>{children}</motion.div>;
 }
 
@@ -58,7 +59,7 @@ export default function App(){
             <p>It was a random Instagram group. No dramatic beginning, no plan, no idea that a person on the other side of a screen would become part of my everyday life. But somehow we kept talking. And then kept talking some more.</p>
             <button className="listen-button" onClick={()=>setVoiceOpen(!voiceOpen)} aria-expanded={voiceOpen}><span>{voiceOpen?'−':'＋'}</span>{voiceOpen?'CLOSE THIS VOICE NOTE':'OPEN A LITTLE VOICE NOTE'}</button>
           </div>
-          <AnimatePresence initial={false}>{voiceOpen&&<motion.div className="voice-transcript" initial={{opacity:0,clipPath:'inset(0 0 100% 0)'}} animate={{opacity:1,clipPath:'inset(0 0 0% 0)'}} exit={{opacity:0,clipPath:'inset(0 0 100% 0)'}} transition={{duration:.42,ease:easing}}><div className="waveform" aria-hidden="true">{Array.from({length:42},(_,i)=><i key={i} style={{'--h':(9+(i*17)%25)+'px'} as React.CSSProperties}/>)}</div><p>Not an actual recording, just the bit I want you to remember: some of my hardest days felt lighter because I could call you. Thank you for answering, and for letting me answer too.</p><small className="mono">TRANSCRIPT · MUNY / UNSENT VOICE NOTE</small></motion.div>}</AnimatePresence>
+          <AnimatePresence initial={false}>{voiceOpen&&<motion.div className="voice-transcript" initial={{opacity:0,clipPath:'inset(0 0 100% 0)'}} animate={{opacity:1,clipPath:'inset(0 0 0% 0)'}} exit={{opacity:0,clipPath:'inset(0 0 100% 0)'}} transition={{duration:.42,ease:easing}}><div className="waveform" aria-hidden="true">{Array.from({length:42},(_,i)=><i key={i} style={{height:(9+(i*17)%25)+'px'}}/>)}</div><p>Not an actual recording, just the bit I want you to remember: some of my hardest days felt lighter because I could call you. Thank you for answering, and for letting me answer too.</p><small className="mono">TRANSCRIPT · MUNY / UNSENT VOICE NOTE</small></motion.div>}</AnimatePresence>
         </section>
 
         <section className="memory-section">
