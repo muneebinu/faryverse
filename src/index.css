@@ -107,3 +107,30 @@
  .distance>img{max-height:330px}
 }
 @media(prefers-reduced-motion:reduce){.atlas-route,.atlas-route-halo,.distance-wave i{animation:none}}
+
+/* Birthday chapter: warm celebration, motion with purpose */
+.birthday-moment{position:relative;overflow:hidden;background:var(--blush);padding:clamp(52px,8vw,100px) var(--pad);text-align:center;border-bottom:1px solid #622c3a20}
+.birthday-moment:before,.birthday-moment:after{content:"✳";position:absolute;color:#c98f9170;font-size:clamp(90px,18vw,220px);line-height:1;pointer-events:none;animation:orbit 18s linear infinite}
+.birthday-moment:before{left:-2%;top:8%}.birthday-moment:after{right:-2%;bottom:4%;animation-direction:reverse}
+.birthday-inner{position:relative;z-index:1;max-width:900px;margin:auto}
+.birthday-eyebrow{font:9px var(--sans);letter-spacing:.2em;color:var(--burg)}
+.birthday-moment h2{font:700 clamp(48px,8vw,100px)/.9 var(--serif);letter-spacing:-.07em;color:var(--burg);margin:20px 0}
+.birthday-moment h2 i{font-weight:400}
+.birthday-sub{max-width:500px;margin:0 auto;color:#62564f;line-height:1.8}
+.birthday-cake{position:relative;width:210px;height:180px;margin:38px auto 25px;display:flex;align-items:flex-end;justify-content:center}
+.cake-base{position:absolute;bottom:8px;width:190px;height:72px;background:#fff5e9;border:2px solid var(--burg);border-radius:48% 48% 12px 12px;box-shadow:inset 0 -13px #e9bfc0}
+.cake-top{position:absolute;bottom:75px;width:150px;height:45px;background:#f1c9c5;border:2px solid var(--burg);border-radius:50% 50% 10px 10px}
+.cake-top:after{content:"";position:absolute;left:20px;right:20px;bottom:-12px;height:17px;border-radius:0 0 50% 50%;background:#fff1e4;border-bottom:2px solid var(--burg)}
+.cake-candle{position:absolute;bottom:116px;width:9px;height:38px;border:1px solid var(--burg);background:repeating-linear-gradient(135deg,#fff 0 5px,#c98f91 5px 10px);z-index:2}
+.cake-flame{position:absolute;bottom:153px;width:16px;height:23px;background:#f6a64b;border-radius:70% 30% 65% 35%;transform:rotate(45deg);filter:drop-shadow(0 0 10px #f6a64b);animation:flicker .7s ease-in-out infinite alternate;transform-origin:bottom}
+.birthday-wish-button{min-height:48px;padding:0 22px;background:var(--burg);color:var(--ivory);border:0;letter-spacing:.12em;font-size:10px}
+.birthday-wish-note{min-height:38px;margin:18px 0 0;color:var(--burg);font:26px var(--hand)}
+.birthday-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.birthday-confetti i{position:absolute;top:-18px;width:8px;height:14px;background:var(--rose);animation:confettiFall 3.8s ease-in infinite}
+.birthday-confetti i:nth-child(3n){background:var(--burg);width:6px;height:10px;animation-delay:-1.1s}
+.birthday-confetti i:nth-child(4n){background:#9baa91;animation-delay:-2s}
+@keyframes flicker{from{opacity:.8;transform:rotate(38deg) scale(.92)}to{opacity:1;transform:rotate(52deg) scale(1.08)}}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0);opacity:0}12%{opacity:1}100%{transform:translateY(620px) rotate(650deg);opacity:0}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:760px){.birthday-moment{padding:55px 22px}.birthday-cake{margin:30px auto 20px}}
+@media(prefers-reduced-motion:reduce){.birthday-moment:before,.birthday-moment:after,.cake-flame,.birthday-confetti i{animation:none!important}}
