@@ -23,7 +23,7 @@ export default function SwabiAtlas(){
       </div>
       <div className="atlas-detail">
         <AnimatePresence mode="wait">
-          <motion.article key={active} className="atlas-detail-inner" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-12}} transition={{duration:.35}}>
+          <motion.article key={active} className="atlas-detail-inner" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-12}} transition={{type:"spring",stiffness:360,damping:30}}>
             <figure className="atlas-photo">{failedImage===place.image?<div className="atlas-photo-fallback" role="img" aria-label={place.alt}><strong>{place.name}</strong><span>PHOTO UNAVAILABLE · PLACE DETAILS BELOW</span></div>:<img src={place.image} alt={place.alt} loading="lazy" onError={()=>setFailedImage(place.image)}/>}<figcaption><span>{place.caption}</span><a href={place.creditUrl} target="_blank" rel="noreferrer">{place.credit} ↗</a></figcaption></figure>
             <small>{place.label}</small>
             <h3>{place.name}<i>.</i></h3>
