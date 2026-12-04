@@ -4,11 +4,11 @@ export const friendshipPlaces=[
     label:'HER SIDE OF THE STORY',
     copy:'Fary’s home ground. The fields, familiar roads, family stories and all the ordinary days that make a place yours.',
     x:22,y:30,
-    image:'https://upload.wikimedia.org/wikipedia/commons/b/bf/Sunrise_in_swabi_kpk.jpg',
+    image:'https://beautyofpakistan.com/locationimages/swabi.jpg',
     alt:'Golden sunrise over green agricultural fields in Swabi, Khyber Pakhtunkhwa',
     caption:'A winter sunrise over Swabi fields',
     credit:'Photograph via Wikimedia Commons',
-    creditUrl:'https://commons.wikimedia.org/wiki/File:Sunrise_in_swabi_kpk.jpg'
+    creditUrl:'https://beautyofpakistan.com/locations/swabi'
   },
   {
     name:'Peshawar',
