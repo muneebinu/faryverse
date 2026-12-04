@@ -1,31 +1,107 @@
-import {useEffect,useState} from 'react';
-import type {ReactNode} from 'react';
+import {useState} from 'react';
 import {AnimatePresence,motion,MotionConfig} from 'motion/react';
-import {ArrowDown,ArrowUpRight,ChevronLeft,ChevronRight,Heart,Menu,X} from 'lucide-react';
 import Arcade from './Games';
-import CaseBoard from './components/sections/CaseBoard';
 import SwabiAtlas from './components/sections/SwabiAtlas';
-import PhotoWall from './components/sections/PhotoWall';
-import FriendshipTimeline from './components/sections/FriendshipTimeline';
-import BirthdayMoment from './components/sections/BirthdayMoment';
 import {letter} from './data/birthdayLetter';
-import {relationships} from './data/relationships';
-const nav=[['story','Story'],['lore','The files'],['places','Our map'],['gallery','Photos'],['arcade','Arcade'],['letter','Letter']] as const;
-const jokes=['CHARGORI','PAGAL AURAT','MUNY','SWAT TO SWABI','ONE VERY LONG FRIENDSHIP','FUTURE LAWYER, CURRENT MENACE'];
-function Reveal({children}:{children:ReactNode}){return <motion.div initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,ease:[.22,1,.36,1]}}>{children}</motion.div>}
-function Section({id,no,kicker,title,children,dark=false}:{id:string,no:string,kicker:string,title:ReactNode,children:ReactNode,dark?:boolean}){return <section id={id} className={'section '+(dark?'night':'')}><div className="inner"><Reveal><p className="kicker">{no}　/　{kicker}</p><h2>{title}</h2></Reveal>{children}</div></section>}
-function App(){const[enter,setEnter]=useState(false),[menu,setMenu]=useState(false),[caseOpen,setCaseOpen]=useState(false),[letterOpen,setLetterOpen]=useState(false),[final,setFinal]=useState(false),[status,setStatus]=useState(0),[scrollProgress,setScrollProgress]=useState(0);
-const pics=['./images/fary-portrait-1.webp'];
-useEffect(()=>{const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;setScrollProgress(max>0?window.scrollY/max:0)};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update)}},[]);
-return <MotionConfig reducedMotion="user"><motion.div className="reading-progress" style={{scaleX:scrollProgress}}/><AnimatePresence>{!enter&&<motion.div className="cover" exit={{opacity:0,scale:1.02}}><small>F·V / 001　—　AN INTERNET POSTCARD</small><div><p className="hand">a little something for you,</p><h1>Fary<br/><i>verse</i><sup>✳</sup></h1><p>A birthday universe made just for you. Open it, play with it, and keep a little piece of us.</p><button onClick={()=>setEnter(true)}>OPEN YOUR UNIVERSE ↗</button></div><small>FROM YOUR MUNY, WITH LOVE　 ·　 22 DECEMBER 2026</small></motion.div>}</AnimatePresence>{enter&&<><header><a className="logo" href="#top">F<span>·</span>V</a><nav>{nav.map(([id,label])=><a href={'#'+id} key={id}>{label}</a>)}</nav><button className="menu" onClick={()=>setMenu(!menu)} aria-label="Menu">{menu?<X/>:<Menu/>}</button></header>{menu&&<nav className="mobile-menu">{nav.map(([id,label])=><a href={'#'+id} onClick={()=>setMenu(false)} key={id}>{label} ↗</a>)}</nav>}<main id="top"><section className="hero"><div><p className="kicker">✳　IT’S YOUR BIRTHDAY UNIVERSE · FROM MUNY IN SWAT</p><h1>Fary,<br/><i>this little</i><br/>universe is yours<span>.</span></h1><p className="deck">From one random Instagram group to years of voice notes, long calls, questionable jokes and showing up. This one is for you.</p><p className="meta">22 DECEMBER 2026　 ·　 SWAT ↔ SWABI ↔ PESHAWAR</p><a className="scroll" href="#story">SCROLL INTO THE STORY ↓</a></div><figure className="hero-photo"><img src={pics[0]} alt="Fary, the birthday girl"/><figcaption>FIG. 01 — THE MAIN CHARACTER</figcaption><span className="hand note">the main character,<br/>obviously.</span></figure></section><BirthdayMoment/><div className="ticker"><div>{[...jokes,...jokes].map((x,i)=><span key={i}>{x}　✳　</span>)}</div></div>
-<Section id="story" no="01" kicker="HOW IT STARTED" title={<>A random group chat.<br/><i>An unlikely favourite person.</i></>}><div className="story"><p className="lead">We met around 2021 or early 2022. Nothing cinematic at first. Just two people in the same Instagram group, talking, laughing, and somehow never really leaving each other’s orbit.</p><FriendshipTimeline/></div></Section>
-<Section id="lore" no="02" kicker="THE FILES" title={<>A friendship with<br/><i>several departments.</i></>}><div className="lore"><img src="./images/hania-files.svg" alt="The Hania Files scrapbook"/><div><p className="kicker">ARCHIVE NOTE · EARLY DAYS</p><h3>The Hania files.</h3><p>A tiny early-days incident. Not the whole story, just one old footnote in a much bigger friendship.</p><button className="text-button" onClick={()=>setCaseOpen(true)}>OPEN THE TINY CASE FILE ↗</button><p className="hand">Moon deserves a thank-you card, honestly.</p></div></div><div className="rooftop"><img src="./images/rooftop-memory.svg" alt="Illustrated imagined rooftop chai scene"/><div><p className="kicker">THE NEIGHBOURS WHO NEVER EXISTED</p><h3>Two cups of chai.<br/><i>One imaginary rooftop.</i></h3><p>We once convinced the Instagram group that we were neighbours. The rooftop, late-night chai and whole scene are an imagined postcard from that bit — not a real memory or photograph.</p></div></div><div id="case" className="case-module"><p className="kicker">THE FRIENDSHIP HIGH COURT</p><h3>A very unserious case.<br/><i>With a very serious verdict.</i></h3><CaseBoard/></div></Section>
-<Section id="places" no="03" kicker="THE MAP BETWEEN US" title={<>Three places.<br/><i>One shared orbit.</i></>}><p className="intro">Muny in Swat. Fary in Swabi. Then Peshawar, where her law-school chapter is unfolding.</p><SwabiAtlas/></Section>
-<Section id="gallery" no="04" kicker="THE PHOTO WALL" title={<>Fary, in a few<br/><i>frames.</i></>}><p className="intro">The real Fary portrait from your project assets. No random café stock photo, no made-up Muny portrait.</p><PhotoWall/></Section>
-<Section id="dept" no="05" kicker="THE DEPARTMENT OF US" title={<>Relationship status:<br/><i>please ask administration.</i></>}><p className="intro">Best friends, siblings, couple, mother and son, father and daughter. The classification changes by the hour. The friendship does not.</p><button className="outline" onClick={()=>setStatus((status+1)%relationships.length)}>GENERATE OUR STATUS ↗</button><p className="status"><AnimatePresence mode="wait"><motion.span key={status} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}}>{relationships[status].t} — {relationships[status].status}</motion.span></AnimatePresence></p><div className="departments">{relationships.map((r,i)=><motion.article key={i} whileHover={{y:-7,rotate:i%2?1:-1}} whileTap={{scale:.98}}><small>0{i+1}</small><h3>{r.t}</h3><p>{r.status}</p></motion.article>)}</div></Section>
-<Section id="arcade" no="06" kicker="FRIENDSHIP TESTING DEPARTMENT" title={<>A little test of<br/><i>what you remember.</i></>}><p className="intro">No pressure, Fary. Muny has already rigged the questions.</p><Arcade/></Section>
-<Section id="distance" no="07" kicker="THE PART THAT MATTERS" title={<>Different cities.<br/><i>Same person to call.</i></>} dark><div className="distance"><div><p>Some days one of us is sad. Sometimes the call is long, sometimes it is just a check-in. Either way, the other is there.<br/><span className="hand">Thank you for picking up. — Muny</span></p><div className="distance-wave" aria-label="An animated voice note"><span>VOICE NOTE / 00:47</span><div>{Array.from({length:36},(_,i)=><i key={i} style={{height:(8+(i*19)%32)+'px'}}/>)}</div><small>still talking, probably.</small></div></div><img src="./images/rooftop-memory.svg" alt="The imagined rooftop postcard, not a real shared photograph" loading="lazy"/></div></Section>
-<Section id="letter" no="08" kicker="FROM MUNY" title={<>A letter, not a<br/><i>forwarded birthday wish.</i></>}><p className="intro">Open when you have a quiet minute. (Or immediately. I know you.)</p><motion.button className="envelope" whileHover={{y:-5,rotate:-1}} whileTap={{scale:.97}} onClick={()=>setLetterOpen(!letterOpen)}>{letterOpen?'CLOSE THE LETTER':'✉　 OPEN YOUR LETTER　 ↗'}</motion.button><AnimatePresence>{letterOpen&&<motion.article className="letter" initial={{opacity:0,y:30,rotate:1}} animate={{opacity:1,y:0,rotate:0}} exit={{opacity:0,y:15}}><p className="hand">Fary,</p>{letter.paragraphs.map((p,i)=><p key={i}>{p}</p>)}<p className="hand">Your Muny. Always.</p></motion.article>}</AnimatePresence></Section>
-<section className="finale"><p>THE LAST PAGE　 ·　 MADE BY MUNY FOR FARY</p><h2>Happy birthday,<br/><i>Faryal.</i></h2><p>May this year be kind to you. More laughter, more answered calls, more dreams coming true — and one day, that actual rooftop chai.</p><motion.button whileHover={{scale:1.05}} whileTap={{scale:.96}} onClick={()=>setFinal(true)}>SEND A LITTLE LOVE ♡</motion.button><AnimatePresence>{final&&<motion.p className="hand final-love" initial={{opacity:0,scale:.7}} animate={{opacity:1,scale:1}} exit={{opacity:0}}>YOU ARE VERY LOVED, PAGAL AURAT. ✳<br/>— Muny</motion.p>}</AnimatePresence><small>TERMS & CONDITIONS MAY CHANGE DAILY.</small></section></main><footer>MADE WITH LOVE, QUESTIONABLE HUMOUR, AND A LOT OF APPRECIATION. — MUNY ♡</footer><nav className="bottom-nav">{nav.slice(0,4).map(([id,label])=><a key={id} href={'#'+id}>{label}</a>)}<a href="#letter">♡</a></nav>
-<AnimatePresence>{caseOpen&&<><motion.button className="backdrop" onClick={()=>setCaseOpen(false)} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} aria-label="Close case file"/><motion.aside className="case-sheet" initial={{y:'100%'}} animate={{y:0}} exit={{y:'100%'}}><button className="close" onClick={()=>setCaseOpen(false)}>CLOSE ×</button><p className="kicker">ARCHIVE NOTE · EARLY DAYS</p><h3>The Hania files</h3><p>When we first met, Fary told me her name was Hania. A little later came the dramatic cousin-message prank. I panicked, contacted Moon (Maham), and Moon confirmed Fary was perfectly fine and sitting with her.</p><p>That was 3–4 years ago. One tiny ridiculous footnote in a much bigger friendship. Case closed. Fary is still a Pagal Aurat.</p><b>OLD CASE · FULLY FORGIVEN</b></motion.aside></>}</AnimatePresence></>}</MotionConfig>}
-export default App;
+import {timeline} from './data/timeline';
+
+const nav=[['story','Our story'],['places','The distance'],['arcade','A little game'],['letter','Your letter']] as const;
+const easing=[.16,1,.3,1] as const;
+
+function Reveal({children,delay=0}:{children:React.ReactNode;delay?:number}) {
+  return <motion.div initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.16}} transition={{duration:.55,delay,ease:easing}}>{children}</motion.div>;
+}
+
+export default function App(){
+  const [connected,setConnected]=useState(false);
+  const [voiceOpen,setVoiceOpen]=useState(false);
+  const [haniaOpen,setHaniaOpen]=useState(false);
+  const [letterOpen,setLetterOpen]=useState(false);
+  const [wish,setWish]=useState(false);
+
+  const answerCall=()=>{
+    setConnected(true);
+    window.setTimeout(()=>document.getElementById('story')?.scrollIntoView({behavior:'smooth'}),180);
+  };
+
+  return <MotionConfig reducedMotion="user">
+    <div className="site-shell">
+      <header className="topline">
+        <a className="wordmark" href="#top">FARY<span>·</span>VERSE</a>
+        <span className="line-status"><i className={connected?'is-connected':''}/>{connected?'LINE CONNECTED':'PRIVATE LINE · SWAT ↔ SWABI'}</span>
+        <nav>{nav.map(([id,label])=><a href={'#'+id} key={id}>{label}</a>)}</nav>
+      </header>
+
+      <main id="top">
+        <section className="opening">
+          <div className="opening-copy">
+            <p className="mono overline">INCOMING CALL · 22 DECEMBER 2026</p>
+            <h1>Fary,<br/>pick up.<br/><span>It’s your day.</span></h1>
+            <p className="opening-intro">A birthday message travelling from Swat to Swabi. It took me a few years to realise how much I had to say, so I made you a whole website instead.</p>
+            <button className="answer-button" onClick={answerCall} aria-pressed={connected}>
+              <span className="answer-icon">↗</span>{connected?'YOU’RE CONNECTED':'ANSWER THE CALL'}
+            </button>
+            <p className="handwritten opening-note">from your Muny, with an unreasonable amount of love.</p>
+          </div>
+          <div className="opening-portrait">
+            <div className="portrait-wire" aria-hidden="true"><span/><span/><span/></div>
+            <figure><img src="./images/fary-portrait-1.webp" alt="Fary, the birthday girl"/><figcaption><span>THE PERSON ON THE OTHER END</span><span>F / 001</span></figcaption></figure>
+            <span className="portrait-note">yes, you. obviously.</span>
+          </div>
+          <div className="opening-bottom"><span>SCROLL TO HEAR THE REST</span><span>35°06′N　→　34°07′N</span></div>
+        </section>
+
+        <section className="call-intro" id="story">
+          <Reveal><p className="mono overline">THE LINE HAS BEEN OPEN SINCE 2021 / 22</p>
+            <h2>Some friendships<br/>start with a hello.<br/><em>Ours refused to end the call.</em></h2></Reveal>
+          <div className="call-intro-bottom">
+            <p>It was a random Instagram group. No dramatic beginning, no plan, no idea that a person on the other side of a screen would become part of my everyday life. But somehow we kept talking. And then kept talking some more.</p>
+            <button className="listen-button" onClick={()=>setVoiceOpen(!voiceOpen)} aria-expanded={voiceOpen}><span>{voiceOpen?'−':'＋'}</span>{voiceOpen?'CLOSE THIS VOICE NOTE':'OPEN A LITTLE VOICE NOTE'}</button>
+          </div>
+          <AnimatePresence initial={false}>{voiceOpen&&<motion.div className="voice-transcript" initial={{opacity:0,clipPath:'inset(0 0 100% 0)'}} animate={{opacity:1,clipPath:'inset(0 0 0% 0)'}} exit={{opacity:0,clipPath:'inset(0 0 100% 0)'}} transition={{duration:.42,ease:easing}}><div className="waveform" aria-hidden="true">{Array.from({length:42},(_,i)=><i key={i} style={{'--h':(9+(i*17)%25)+'px'} as React.CSSProperties}/>)}</div><p>Not an actual recording, just the bit I want you to remember: some of my hardest days felt lighter because I could call you. Thank you for answering, and for letting me answer too.</p><small className="mono">TRANSCRIPT · MUNY / UNSENT VOICE NOTE</small></motion.div>}</AnimatePresence>
+        </section>
+
+        <section className="memory-section">
+          <div className="section-heading"><p className="mono overline">A FEW THINGS THE YEARS LEFT WITH US</p><h2>Not a scrapbook.<br/><em>Just us, in the middle of life.</em></h2></div>
+          <div className="memory-thread">
+            <div className="thread-wire" aria-hidden="true"/>
+            {timeline.map((item,i)=><Reveal key={item.title} delay={i*.045}><article className="memory-entry"><span className="thread-dot"/><p className="mono memory-date">{item.when}</p><div><h3>{item.title}</h3><p>{item.text}</p></div></article></Reveal>)}
+          </div>
+          <div className="hania-interlude">
+            <img src="./images/hania-files.svg" alt="The Hania Files illustration"/>
+            <div><p className="mono overline">A CASE THAT WILL NEVER BE CLOSED</p><h3>And then there<br/>was the Hania incident.</h3><p>You told me your name was Hania. Later came the dramatic cousin messages, me panicking, and Moon getting contacted like an emergency service. She confirmed you were fine and literally sitting with her. I have never trusted a plot twist since.</p><button className="text-link" onClick={()=>setHaniaOpen(!haniaOpen)}>{haniaOpen?'HIDE THE EVIDENCE':'REMEMBER THE FULL CASE'} <span>↗</span></button>{haniaOpen&&<motion.p className="case-footnote" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}}>Maham, aka Moon, remains the most reliable witness in this entire friendship. Case status: Fary is alive, still a Pagal Aurat, and still under investigation for emotional damages caused by that prank.</motion.p>}</div>
+          </div>
+          <p className="imaginary-note"><span>PS.</span> The rooftop chai we joke about is still imaginary. One day we should make that scene real.</p>
+        </section>
+
+        <section className="places-section" id="places">
+          <Reveal><p className="mono overline">THREE PLACES · ONE VERY LONG CALL</p><h2>My side. Your side.<br/><em>And where life is taking you.</em></h2><p className="places-intro">I’m sending this from Swat. You’re from Swabi. And your law-school chapter is unfolding at Islamia College in Peshawar. Different dots on the map, still part of the same story.</p></Reveal>
+          <SwabiAtlas/>
+        </section>
+
+        <section className="arcade-section" id="arcade">
+          <Reveal><p className="mono overline">A QUICK FRIENDSHIP CHECK</p><h2>Let’s see if you<br/><em>remember us.</em></h2><p className="arcade-intro">No pressure. Although if you get these wrong, I will be bringing it up for the next five years.</p></Reveal>
+          <Arcade/>
+        </section>
+
+        <section className="letter-section" id="letter">
+          <div className="letter-side"><p className="mono overline">THE PART I MEAN EVERY WORD OF</p><h2>Before you<br/>hang up...</h2><p>There are things I can joke about forever, and things I should probably say properly at least once.</p><button className="unseal-button" onClick={()=>setLetterOpen(!letterOpen)} aria-expanded={letterOpen}><span>{letterOpen?'−':'＋'}</span>{letterOpen?'FOLD THE LETTER':'UNSEAL YOUR LETTER'}</button></div>
+          <AnimatePresence initial={false}>{letterOpen&&<motion.article className="letter-paper" initial={{opacity:0,y:22,clipPath:'inset(0 0 100% 0)'}} animate={{opacity:1,y:0,clipPath:'inset(0 0 0% 0)'}} exit={{opacity:0,y:12,clipPath:'inset(0 0 100% 0)'}} transition={{duration:.55,ease:easing}}><p className="letter-salutation">Fary, meri Chargori,</p>{letter.paragraphs.map((p,i)=><p key={i}>{p}</p>)}<p className="letter-signoff">Your Muny. Always.</p></motion.article>}</AnimatePresence>
+        </section>
+
+        <section className="birthday-ending">
+          <div className="ending-line" aria-hidden="true"/>
+          <p className="mono overline">THE LINE IS YOURS, ALWAYS</p>
+          <h2>Happy birthday,<br/><em>Faryal.</em></h2>
+          <p>I hope the year ahead is kind to you. I hope you get everything you work for, and a few lovely surprises you never saw coming.</p>
+          <div className="candle-scene"><div className="candle"><span className={wish?'flame-out':'flame'}/></div><div className="cake-line"/></div>
+          <button className="wish-button" onClick={()=>setWish(true)} disabled={wish}>{wish?'WISH SENT INTO THE UNIVERSE ✨':'BLOW OUT YOUR CANDLE'}</button>
+          <AnimatePresence>{wish&&<motion.div className="wish-reveal" initial={{opacity:0,y:15,scale:.94}} animate={{opacity:1,y:0,scale:1}} transition={{duration:.4,ease:easing}}>Make a wish, Pagal Aurat. Somewhere in Swat, someone is rooting for every single one of them. ♡</motion.div>}</AnimatePresence>
+          <p className="ending-signature">Love you loads.<br/><span>— Muny</span></p>
+        </section>
+      </main>
+      <footer><span>FARYVERSE · A PRIVATE LINE BETWEEN SWAT & SWABI</span><a href="#top">BACK TO THE TOP ↑</a></footer>
+      <nav className="mobile-dock" aria-label="Page sections">{nav.map(([id,label])=><a href={'#'+id} key={id}>{label}</a>)}</nav>
+    </div>
+  </MotionConfig>;
+}
