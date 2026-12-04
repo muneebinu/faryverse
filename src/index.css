@@ -30,3 +30,11 @@ button,.atlas-map>button,.atlas-tabs button,.role-tabs button,.game-option{min-h
 .opening-portrait img,.photo-wall img{background:#E9D6D1}
 @media(hover:hover){.text-link:hover,.listen-button:hover,.unseal-button:hover{color:var(--accent-secondary)}}
 @media(prefers-reduced-motion:reduce){.opening-portrait img,.memory-entry,.atlas-detail-inner{animation:none!important;transition:none!important}}
+
+/* Motion and archival interaction details */
+.timeline-expanded{display:grid;overflow:hidden;}
+.timeline-expanded-inner{min-height:0;overflow:hidden;}
+.cake-flame{transform:rotate(45deg);transform-origin:bottom;}
+@media(hover:hover){.game-option:hover:not(:disabled){transform:translateY(-2px)}}
+.game-option:active,.game-next:active,.atlas-map>button:active,.atlas-tabs button:active,.role-tabs button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.timeline-expanded{transition:none!important}}
