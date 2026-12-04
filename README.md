@@ -1,31 +1,22 @@
-# Faryverse ✳
+# Faryverse
 
-A birthday microsite for Faryal, made with love by Muny.
+A mobile-first birthday microsite for Faryal, made by Muny.
 
-## Experience
-- Mobile-first layout designed for phone screens first.
-- Warm editorial visual direction: paper, sage, rose and plum; Fraunces display type paired with DM Sans and DM Mono.
-- Personal story timeline, tap-to-open memory cards, friendship status generator, mini friendship quiz, animated envelope letter and confetti finale.
-- Reduced-motion support and no build step or JavaScript framework required.
+## Stack
+React, TypeScript, Vite, Tailwind CSS v4, Motion for React and Lucide icons.
 
-## Assets
-- `images/fary-portrait-1.webp` — supplied Fary portrait.
-- `images/fary-cafe.jpg` — generated additional café portrait based on the supplied reference.
-- `images/hania-files.svg` — illustrated archive keepsake.
-- `images/rooftop-memory.svg` — custom rooftop chai illustration.
+## Local development
+```bash
+npm install
+npm run dev
+```
 
-Decorative photographic backgrounds use remote Unsplash image URLs. They are not essential to the layout; the page remains readable if they do not load.
+## Production build
+```bash
+npm run build
+```
 
-## Deploy
-### Vercel
-1. Import `muneebinu/faryverse` at https://vercel.com/new.
-2. Choose **Other** as the framework preset.
-3. Leave the build command blank; set the output directory to `.`.
-4. Deploy.
+Vite is configured for GitHub Pages at `/faryverse/`. The Actions workflow builds the app and publishes `dist`.
 
-### Netlify
-1. Import the repository at https://app.netlify.com/start.
-2. Set the publish directory to `.`.
-3. No build command is required.
-
-The project is plain HTML, CSS and JavaScript.
+## Design
+Ivory #F7F1E8, Burgundy #622C3A, Rose #C98F91, Sage #9BAA91, Ink #282522, Blush #E9D6D1. Fraunces, Inter and Caveat. Mobile navigation, safe-area spacing and reduced-motion support are included.

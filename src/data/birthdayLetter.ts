@@ -1,0 +1,8 @@
+export const letter={to:'Fary',from:'Muny',paragraphs:[
+'Happy birthday, Fary. Honestly, it is still funny to me that a random Instagram group back in 2021 or early 2022 somehow led to one of the most important people in my life.',
+'Humari dosti ka koi aik label nahi hai. Kabhi best friends, kabhi siblings, kabhi mother-son, kabhi father-daughter, aur kabhi tum meri personal Pagal Aurat hoti ho. The job titles keep changing, but I hope the friendship never does.',
+'We have had our silly jokes, the imaginary-neighbour acting, the long calls, and those days when one of us just needed someone to listen. Even with all these miles between us, you have shown up. I hope you know I want to do the same for you, always.',
+'Aur haan, Hania wala case ab purana ho chuka hai. Moon ko ab bhi witness protection aur chai dono milni chahiye. Also, please make better decisions about your boyfriend. I am saying this as someone whose own relationship department is equally under investigation.',
+'I genuinely hope this year brings you peace, happiness, success in your law studies, and all the little things you have been wishing for. One day, we will have that chai without having to invent a rooftop or convince an Instagram group that we are neighbours.',
+'Thank you for growing up alongside me, for the laughs, for the calls, and for being my Fary. I am lucky to have you in my life. Happy birthday, Chargori. Love you, pagal aurat.'
+],sign:'Your Muny. Always.'};
