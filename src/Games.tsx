@@ -1,6 +1,23 @@
-import {useState,useEffect} from 'react';
-import {knowsBetter,faryOrMuny,guessMemory,matchPairs,verdict,Q} from './data/quiz';
-const button='game-button';
-function Quiz({qs}:{qs:Q[]}){const[i,setI]=useState(0),[score,setScore]=useState(0),[pick,setPick]=useState<number|null>(null);if(i>=qs.length)return <div><h3>{score} / {qs.length}</h3><p>{verdict(score,qs.length)}</p><button className={button} onClick={()=>{setI(0);setScore(0);setPick(null)}}>Play again</button></div>;const q=qs[i];return <div><small>QUESTION {i+1} OF {qs.length}</small><h3>{q.q}</h3><div className="game-options">{q.options.map((o,k)=><button className={button} key={k} disabled={pick!==null} onClick={()=>{setPick(k);if(k===q.answer)setScore(s=>s+1)}}>{o}</button>)}</div>{pick!==null&&<button className={button} onClick={()=>{setI(i+1);setPick(null)}}>Next →</button>}</div>}
-function Match(){const[c,setC]=useState(()=>[...matchPairs,...matchPairs].map((v,i)=>({v,i})).sort(()=>Math.random()-.5)),[open,setOpen]=useState<number[]>([]),[done,setDone]=useState<string[]>([]),[moves,setMoves]=useState(0);function flip(i:number){if(open.length===2||open.includes(i)||done.includes(c[i].v))return;const n=[...open,i];setOpen(n);if(n.length===2){setMoves(x=>x+1);if(c[n[0]].v===c[n[1]].v){setDone(x=>[...x,c[i].v]);setOpen([])}else setTimeout(()=>setOpen([]),750)}}return <div><p>Moves: {moves} · Pairs: {done.length}/{matchPairs.length}</p><div className="match-grid">{c.map((x,i)=><button className={button} key={x.i} onClick={()=>flip(i)}>{open.includes(i)||done.includes(x.v)?x.v:'?'}</button>)}</div><button className={button} onClick={()=>{setC([...matchPairs,...matchPairs].map((v,i)=>({v,i})).sort(()=>Math.random()-.5));setOpen([]);setDone([]);setMoves(0)}}>Shuffle</button></div>}
-export default function Arcade(){const[tab,setTab]=useState(0);const games=[['Who knows whom better?',<Quiz qs={knowsBetter}/>],['Fary or Muny?',<Quiz qs={faryOrMuny}/>],['Guess the memory',<Quiz qs={guessMemory}/>],['Memory match',<Match/>]] as const;return <div className="arcade"><div className="game-tabs">{games.map((g,i)=><button className={button+(tab===i?' selected':'')} key={i} onClick={()=>setTab(i)}>{g[0]}</button>)}</div><div className="game-panel">{games[tab][1]}</div></div>}
+import {useState} from 'react';
+import {AnimatePresence,motion} from 'motion/react';
+import {knowsBetter,verdict} from './data/quiz';
+const ease=[.16,1,.3,1] as const;
+export default function Arcade(){
+ const [index,setIndex]=useState(0),[answer,setAnswer]=useState<number|null>(null),[score,setScore]=useState(0),[finished,setFinished]=useState(false);
+ const q=knowsBetter[index];
+ const choose=(n:number)=>{if(answer!==null)return;setAnswer(n);if(n===q.answer)setScore(s=>s+1)};
+ const next=()=>{if(index===knowsBetter.length-1)setFinished(true);else{setIndex(i=>i+1);setAnswer(null)}};
+ const reset=()=>{setIndex(0);setAnswer(null);setScore(0);setFinished(false)};
+ return <div className="arcade" aria-live="polite">
+  <div className="arcade-top"><span className="mono">MUNY’S VERY UNOFFICIAL QUIZ</span><span className="mono">{finished?'FINISHED':String(index+1).padStart(2,'0')+' / '+String(knowsBetter.length).padStart(2,'0')}</span></div>
+  <div className="arcade-progress"><i style={{transform:'scaleX('+(finished?1:(index+(answer!==null?1:0))/knowsBetter.length)+')'}}/></div>
+  <AnimatePresence mode="wait">
+   {finished?<motion.div key="result" className="arcade-result" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.35,ease}}>
+    <p className="mono">YOUR FRIENDSHIP REPORT</p><h3>{score} / {knowsBetter.length}</h3><p>{verdict(score,knowsBetter.length)}</p><button className="game-next" onClick={reset}>PLAY AGAIN ↗</button>
+   </motion.div>:<motion.div key={index} className="arcade-question" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}} transition={{duration:.3,ease}}>
+    <p className="mono">QUESTION {String(index+1).padStart(2,'0')}</p><h3>{q.q}</h3><div className="game-options">{q.options.map((option,i)=><button key={option} className={'game-option '+(answer===i?(i===q.answer?'correct':'incorrect'):'')+(answer!==null&&i===q.answer?' reveal-correct':'')} onClick={()=>choose(i)} disabled={answer!==null}>{String.fromCharCode(65+i)} <span>{option}</span>{answer!==null&&i===q.answer&&<b>✓</b>}</button>)}</div>
+    <div className="game-feedback">{answer===null?<span>Choose your answer.</span>:<><span>{answer===q.answer?'You know us. Unfortunately.':'MUNY WILL REMEMBER THIS.'}</span><button className="game-next" onClick={next}>{index===knowsBetter.length-1?'SEE YOUR RESULT':'NEXT QUESTION →'}</button></>}</div>
+   </motion.div>}
+  </AnimatePresence>
+ </div>;
+}
